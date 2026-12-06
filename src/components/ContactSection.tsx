@@ -34,6 +34,28 @@ export const ContactSection: React.FC = () => {
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
 
   const formEndpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined;
+  const serverInquiryEnabled = import.meta.env.VITE_ENABLE_SERVER_INQUIRY === 'true';
+
+  const triggerMailtoFallback = () => {
+    const subject = `Excel Service Inquiry: ${selectedService} — ${fullName.trim()}`;
+    const body = [
+      `Name: ${fullName.trim()}`,
+      `Email: ${email.trim()}`,
+      `Required Service: ${selectedService}`,
+      '',
+      'Project Description:',
+      message.trim(),
+    ].join('\n');
+
+    window.location.href = getMailtoUrl(subject, body);
+
+    setSubmitState({
+      status: 'success',
+      message: isEmailConfigured()
+        ? `Your email client has been opened to send this inquiry to ${CONTACT_EMAIL}.`
+        : 'Your email client has been opened with your inquiry details. Update CONTACT_EMAIL in src/content/siteConfig.ts to receive emails directly.',
+    });
+  };
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -65,7 +87,76 @@ export const ContactSection: React.FC = () => {
       return;
     }
 
-    // Option A: Real form endpoint configured via VITE_CONTACT_FORM_ENDPOINT (e.g., Formspree / Web3Forms)
+    // Option A: Built-in Netlify two-step email automation (enabled once server credentials are configured)
+    if (serverInquiryEnabled) {
+      setSubmitState({ status: 'submitting' });
+      const inquiryId =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+      try {
+        const response = await fetch('/.netlify/functions/contact-inquiry', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            inquiryId,
+            fullName: fullName.trim(),
+            email: email.trim(),
+            service: selectedService,
+            message: message.trim(),
+          }),
+        });
+
+        const data = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          configured?: boolean;
+          duplicate?: boolean;
+          autoReplyStep1Sent?: boolean;
+          autoReplyStep2Sent?: boolean;
+          error?: string;
+        };
+
+        if (response.status === 503 && data.configured === false) {
+          triggerMailtoFallback();
+          return;
+        }
+
+        if (response.status === 409 && data.duplicate) {
+          setSubmitState({
+            status: 'error',
+            message: data.error ?? 'This inquiry has already been received recently.',
+          });
+          return;
+        }
+
+        if (!response.ok || !data.ok || !data.autoReplyStep1Sent || !data.autoReplyStep2Sent) {
+          throw new Error(data.error ?? `Submission failed with status ${response.status}`);
+        }
+
+        setSubmitState({
+          status: 'success',
+          message:
+            'Inquiry sent! We have emailed your acknowledgement and follow-up project questions.',
+        });
+        setFullName('');
+        setEmail('');
+        setMessage('');
+        setErrors({});
+      } catch {
+        setSubmitState({
+          status: 'error',
+          message:
+            'Could not send your inquiry via the email service right now. Please use WhatsApp or Email Directly on the left.',
+        });
+      }
+      return;
+    }
+
+    // Option B: External form endpoint configured via VITE_CONTACT_FORM_ENDPOINT (e.g., Formspree / Web3Forms)
     if (formEndpoint && formEndpoint.trim().length > 0) {
       setSubmitState({ status: 'submitting' });
       try {
@@ -105,25 +196,8 @@ export const ContactSection: React.FC = () => {
       return;
     }
 
-    // Option B: Genuine mailto: fallback (no fake network submission)
-    const subject = `Excel Service Inquiry: ${selectedService} — ${fullName.trim()}`;
-    const body = [
-      `Name: ${fullName.trim()}`,
-      `Email: ${email.trim()}`,
-      `Required Service: ${selectedService}`,
-      '',
-      'Project Description:',
-      message.trim(),
-    ].join('\n');
-
-    window.location.href = getMailtoUrl(subject, body);
-
-    setSubmitState({
-      status: 'success',
-      message: isEmailConfigured()
-        ? `Your email client has been opened to send this inquiry to ${CONTACT_EMAIL}.`
-        : 'Your email client has been opened with your inquiry details. Update CONTACT_EMAIL in src/content/siteConfig.ts to receive emails directly.',
-    });
+    // Option C: Genuine mailto: fallback (no fake network submission)
+    triggerMailtoFallback();
   };
 
   return (
