@@ -21,6 +21,7 @@ export interface ExcelProject {
   excelUrl: string;
   ctaLabel?: string;
   downloadFilename?: string;
+  demoVideo?: string;
 }
 
 export const projects: ExcelProject[] = [
@@ -153,6 +154,7 @@ export const projects: ExcelProject[] = [
     afterAlt: 'Web Dashboard interactive browser-based BI dashboard',
     excelUrl: '/demos/aurelia-commerce-dashboard.html',
     ctaLabel: 'Open Live Web Dashboard ↗',
+    demoVideo: '/demos/web-dashboard-overview.mp4',
   },
   {
     id: 'aurelia-excel-dashboard',
@@ -180,5 +182,6 @@ export const projects: ExcelProject[] = [
     excelUrl: '/demos/aurelia-commerce-dashboard.xlsm',
     ctaLabel: 'Download Excel Dashboard (.xlsm) ↗',
     downloadFilename: 'Aurelia_Commerce_Dashboard.xlsm',
+    demoVideo: '/demos/excel-dashboard-overview.mp4',
   },
 ];

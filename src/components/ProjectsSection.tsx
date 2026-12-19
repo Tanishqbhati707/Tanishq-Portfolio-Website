@@ -77,9 +77,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   className="inline-flex items-center gap-1.5 font-label text-label-lg text-deep-black hover:text-muted-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-black rounded-sm px-1 py-0.5"
                 >
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                    visibility
+                    {project.demoVideo ? 'play_circle' : 'visibility'}
                   </span>
-                  <span>View Details</span>
+                  <span>{project.demoVideo ? 'Video Overview & Details' : 'View Details'}</span>
                 </button>
 
                 <a

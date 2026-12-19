@@ -84,6 +84,41 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </button>
           </header>
 
+          {/* Interactive Video Overview (when available) */}
+          {project.demoVideo && (
+            <section
+              aria-label="Interactive Dashboard Video Overview"
+              className="flex flex-col gap-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-yellow text-on-warm-yellow font-label text-label-sm">
+                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                      play_circle
+                    </span>
+                    VIDEO OVERVIEW
+                  </span>
+                  <span className="font-mono text-label-sm text-muted-text">
+                    Filters, slicers, macros &amp; views in action
+                  </span>
+                </div>
+              </div>
+              <div className="rounded-xl border border-border-subtle overflow-hidden bg-deep-black">
+                <video
+                  key={project.demoVideo}
+                  src={project.demoVideo}
+                  controls
+                  preload="metadata"
+                  playsInline
+                  poster={project.afterImage}
+                  className="w-full max-h-[460px] object-contain bg-deep-black"
+                >
+                  Your browser does not support embedded video playback.
+                </video>
+              </div>
+            </section>
+          )}
+
           {/* Large Interactive Before / After Comparison Area */}
           <section
             aria-label="Before and After Spreadsheet Comparison"
