@@ -36,4 +36,11 @@ export const services: ServiceItem[] = [
       'Building clear Pivot Tables with grouped categories, filters, and summary counts so large datasets can be reviewed at a glance.',
     icon: 'pivot_table_chart',
   },
+  {
+    id: 'dashboard-creation',
+    title: 'Dashboard Creation',
+    description:
+      'Interactive business intelligence dashboards in macro-enabled Excel (.xlsm) and standalone HTML with dynamic KPIs, slicers, and charts.',
+    icon: 'dashboard',
+  },
 ];

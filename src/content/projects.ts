@@ -19,6 +19,8 @@ export interface ExcelProject {
   beforeAlt: string;
   afterAlt: string;
   excelUrl: string;
+  ctaLabel?: string;
+  downloadFilename?: string;
 }
 
 export const projects: ExcelProject[] = [
@@ -125,5 +127,58 @@ export const projects: ExcelProject[] = [
     afterAlt: 'Biometric Attendance Project structured attendance table after processing',
     excelUrl:
       'https://1drv.ms/x/c/678c4c2633fa01e9/IQBrB_Szjs3yQ5hq2WuEl9ISAWNehwtuIaUI670Vmwj1_is?e=KMtwTY',
+  },
+  {
+    id: 'aurelia-web-dashboard',
+    title: 'Aurelia Commerce Web Dashboard',
+    category: 'Interactive Web BI Dashboard (HTML)',
+    overview:
+      'Standalone offline HTML business intelligence dashboard built from 1,287 retail order records with dynamic KPIs, multi-filtering, and drill-through views.',
+    objective:
+      'Transform a 14-column retail order dataset into an interactive browser-based executive dashboard with live KPIs, trend analysis, and client-side data management.',
+    workPerformed: [
+      'Built 6 dynamic KPI cards (Net Revenue, Gross Profit, Profit Margin %, Total Orders, Avg Order Value, Effective Discount) with sparklines and period comparisons.',
+      'Implemented interactive charts including Monthly Net Revenue & 3-Month Moving Average, Waterfall Bridge, City Benchmark, Payment Donut, Discount Elasticity, and Portfolio Treemap.',
+      'Added sticky multi-select filters, date range presets, cross-filtering, transaction explorer with CSV export, and validated CSV/XLSX/XLSM data replacement.',
+    ],
+    excelToolsUsed: [
+      'HTML5 / CSS3',
+      'JavaScript Canvas Charts',
+      'Interactive Cross-Filtering',
+      'CSV / XLSX Data Validation',
+    ],
+    beforeImage: '/images/projects/dashboard-raw-before.png',
+    afterImage: '/images/projects/web-dashboard-after.png',
+    beforeAlt: 'Raw 14-column retail order spreadsheet before building the web dashboard',
+    afterAlt: 'Aurelia Commerce Intelligence interactive web-based BI dashboard',
+    excelUrl: '/demos/aurelia-commerce-dashboard.html',
+    ctaLabel: 'Open Live Web Dashboard ↗',
+  },
+  {
+    id: 'aurelia-excel-dashboard',
+    title: 'Aurelia Commerce Excel Dashboard (.xlsm)',
+    category: 'Macro-Enabled Excel BI Workbook',
+    overview:
+      'Macro-enabled Microsoft Excel (.xlsm) executive dashboard built on the same 1,287-order dataset with dynamic slicers, timeline, and Pivot Charts.',
+    objective:
+      'Deliver a native Desktop Excel (.xlsm) BI workbook with automated refresh, interactive slicers, formula-driven executive briefing, and clean separation of Raw_Data from Dashboard sheets.',
+    workPerformed: [
+      'Structured the workbook across 5 dedicated sheets (Dashboard, Raw_Data, Calculations, Lookup_Lists, Drill_Through) backed by a dynamic Excel Table.',
+      'Built live KPI cards, formula-driven Executive Business Briefing, Order Period Timeline, and synchronized Region, Category, Sales Rep, and Payment Method slicers.',
+      'Created Monthly Net Revenue & Gross Profit Trend and Gross List Value to Gross Profit Waterfall Bridge charts with Reset Filters, Refresh, and Export Filtered CSV macros.',
+    ],
+    excelToolsUsed: [
+      'Microsoft Excel (.xlsm)',
+      'VBA Macros',
+      'Pivot Tables & Slicers',
+      'Timeline & Waterfall Charts',
+    ],
+    beforeImage: '/images/projects/dashboard-raw-before.png',
+    afterImage: '/images/projects/excel-dashboard-after.png',
+    beforeAlt: 'Raw 14-column retail order spreadsheet before building the Excel dashboard',
+    afterAlt: 'Aurelia Commerce Intelligence macro-enabled Excel (.xlsm) dashboard',
+    excelUrl: '/demos/aurelia-commerce-dashboard.xlsm',
+    ctaLabel: 'Download Excel Dashboard (.xlsm) ↗',
+    downloadFilename: 'Aurelia_Commerce_Dashboard.xlsm',
   },
 ];

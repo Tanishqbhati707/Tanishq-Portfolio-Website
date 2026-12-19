@@ -86,10 +86,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   href={project.excelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  download={project.downloadFilename}
                   onClick={(e) => e.stopPropagation()}
                   className="inline-flex items-center gap-1 px-4 py-2 rounded-md bg-warm-yellow text-on-warm-yellow font-label text-label-lg hover:bg-warm-yellow-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-black"
                 >
-                  <span>View Full Excel Project ↗</span>
+                  <span>{project.ctaLabel ?? 'View Full Excel Project ↗'}</span>
                 </a>
               </footer>
             </article>
