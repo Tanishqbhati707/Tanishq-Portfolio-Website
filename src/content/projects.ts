@@ -130,7 +130,7 @@ export const projects: ExcelProject[] = [
   },
   {
     id: 'aurelia-web-dashboard',
-    title: 'Aurelia Commerce Web Dashboard',
+    title: 'Web Dashboard',
     category: 'Interactive Web BI Dashboard (HTML)',
     overview:
       'Standalone offline HTML business intelligence dashboard built from 1,287 retail order records with dynamic KPIs, multi-filtering, and drill-through views.',
@@ -150,13 +150,13 @@ export const projects: ExcelProject[] = [
     beforeImage: '/images/projects/dashboard-raw-before.png',
     afterImage: '/images/projects/web-dashboard-after.png',
     beforeAlt: 'Raw 14-column retail order spreadsheet before building the web dashboard',
-    afterAlt: 'Aurelia Commerce Intelligence interactive web-based BI dashboard',
+    afterAlt: 'Web Dashboard interactive browser-based BI dashboard',
     excelUrl: '/demos/aurelia-commerce-dashboard.html',
     ctaLabel: 'Open Live Web Dashboard ↗',
   },
   {
     id: 'aurelia-excel-dashboard',
-    title: 'Aurelia Commerce Excel Dashboard (.xlsm)',
+    title: 'Excel Dashboard (.xlsm)',
     category: 'Macro-Enabled Excel BI Workbook',
     overview:
       'Macro-enabled Microsoft Excel (.xlsm) executive dashboard built on the same 1,287-order dataset with dynamic slicers, timeline, and Pivot Charts.',
@@ -176,7 +176,7 @@ export const projects: ExcelProject[] = [
     beforeImage: '/images/projects/dashboard-raw-before.png',
     afterImage: '/images/projects/excel-dashboard-after.png',
     beforeAlt: 'Raw 14-column retail order spreadsheet before building the Excel dashboard',
-    afterAlt: 'Aurelia Commerce Intelligence macro-enabled Excel (.xlsm) dashboard',
+    afterAlt: 'Excel Dashboard (.xlsm) macro-enabled Excel workbook',
     excelUrl: '/demos/aurelia-commerce-dashboard.xlsm',
     ctaLabel: 'Download Excel Dashboard (.xlsm) ↗',
     downloadFilename: 'Aurelia_Commerce_Dashboard.xlsm',
